@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>日本の景色ライブ</title>
+</head>
+<body>
+  <h1>🏯 日本の景色ライブ 🏞</h1>
+
+  <label>観光地を選択：</label>
+  <select id="spot">
+    <option value="">-- 選択してください --</option>
+    <option value="tokyoTower">東京タワー</option>
+    <option value="kyotoTemple">京都 清水寺</option>
+    <option value="osakaCastle">大阪城</option>
+    <option value="mtFuji">富士山</option>
+    <option value="sapporoClock">札幌時計台</option>
+  </select>
+
+  <br><br>
+
+  <button onclick="showLive()">見る！</button>
+
+  <br><br>
+
+  <iframe
+    id="video"
+    width="560"
+    height="315"
+    src=""
+    frameborder="0"
+    allowfullscreen>
+  </iframe>
+
+  <h2>📘 豆知識</h2>
+  <p id="info"></p>
+
+  <script>
+    const spots = {
+      tokyoTower: {
+        video: "https://www.youtube.com/live/nu6NE55_X7A?si=MQ-SFUNhG61C-RIW", 
+        info: "東京タワーは1958年に完成し、観光名所として有名です。"
+      },
+      kyotoTemple: {
+        video: "https://youtu.be/Cfgf0rT-h0A",
+        info: "清水寺は京都を代表する寺院で、世界遺産にも登録されています。"
+      },
+      osakaCastle: {
+        video: "https://www.youtube.com/live/-Vck0hn-zqk?si=IWWqNuA-y0Gwci-Z",
+        info: "大阪城は戦国時代の名城で、天守閣から大阪市街が一望できます。"
+      },
+      mtFuji: {
+        video: "https://www.youtube.com/live/fh4V_C5YkdE?si=XnBlmsz-_IL9k7Zp",
+        info: "富士山は日本最高峰で、季節ごとに美しい景色を楽しめます。"
+      },
+      sapporoClock: {
+        video: "https://youtu.be/KlvjfD7OiBE",
+        info: "札幌時計台は明治時代に建てられた歴史的建造物です。"
+      }
+    };
+
+    function showLive() {
+      const spot = document.getElementById("spot").value;
+
+      if (spot === "") {
+        alert("観光地を選んでください");
+        return;
+      }
+
+      document.getElementById("video").src = spots[spot].video;
+      document.getElementById("info").textContent = spots[spot].info;
+    }
+  </script>
+</body>
+</html>
